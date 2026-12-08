@@ -1,0 +1,22 @@
+{
+  "name": "number-ten",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An Effect-first coding agent orchestrator built from first principles.",
+  "scripts": {
+    "start": "node --import tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx src/verify.ts",
+    "check": "tsc --noEmit && node --import tsx src/verify.ts"
+  },
+  "dependencies": {
+    "@effect/platform-node": "^4.2.1",
+    "effect": "^4.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
