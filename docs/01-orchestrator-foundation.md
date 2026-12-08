@@ -1,6 +1,6 @@
 # 01 — Orchestrator Foundation (Effect-First + Codex Adapter)
 
-`number-ten` is a coding-agent **orchestrator** named after football's #10 playmaker: it doesn't try to play every position itself — it controls the tempo, routes the ball to specialist harnesses (Codex today; Claude Code, ACP, and others next), and keeps the whole match coherent.
+`n-10` is a coding-agent **orchestrator** named after football's #10 playmaker: it doesn't try to play every position itself — it controls the tempo, routes the ball to specialist harnesses (Codex today; Claude Code, ACP, and others next), and keeps the whole match coherent.
 
 ---
 
@@ -51,9 +51,9 @@ Every module above `src/adapters/` knows **zero** Codex-specific details:
 
 ## 3. Why Effect-TS (Plain-English Guide to Every Piece We Used)
 
-If you're learning Effect as you build `number-ten`, every Effect concept in Step 01 maps to one concrete job in this codebase:
+If you're learning Effect as you build `n-10`, every Effect concept in Step 01 maps to one concrete job in this codebase:
 
-| Effect Concept | Plain-English Meaning | Where You Can See It in `number-ten` |
+| Effect Concept | Plain-English Meaning | Where You Can See It in `n-10` |
 | --- | --- | --- |
 | **`Effect<A, E, R>`** | A blueprint of work that produces `A`, can fail with typed error `E`, and needs services `R` to run. Nothing executes until the edge (`cli.ts` / `verify.ts`). | `Orchestrator.runTurn` in `src/core/orchestrator.ts` |
 | **`Schema` & `Schema.TaggedError`** | One definition gives you TypeScript types *and* runtime validation + typed error classes you can match by `_tag` instead of brittle `err.name` string checks. | `src/domain/errors.ts`, `src/domain/events.ts`, `src/adapters/codex/protocol.ts` |
@@ -88,7 +88,7 @@ Even though Step 01 only wraps Codex, introducing `HarnessRegistry` costs ~60 li
 
 ### Decision 3: Canonical `OrchestratorEvent` + `RawEvent` Escape Hatch
 - **Normalized events** (`ThreadStarted`, `AgentMessage`, `CommandStarted`, `CommandCompleted`, `FileChange`, `TurnCompleted`, `TurnFailed`, etc.) mean future persistence (SQLite event log) and UIs (web/TUI) never branch on harness-specific wire formats.
-- **`RawEvent` fallback** means if Codex CLI ships a brand-new event or item type tomorrow, `number-ten` preserves it transparently instead of crashing mid-turn.
+- **`RawEvent` fallback** means if Codex CLI ships a brand-new event or item type tomorrow, `n-10` preserves it transparently instead of crashing mid-turn.
 - Only genuinely malformed JSON or broken required fields raise `HarnessProtocolError`.
 
 ### Decision 4: Deliver Prompts via `stdin` (`-`), Never as Positional CLI Args
@@ -128,7 +128,7 @@ Because `CodexHarness` asks Effect for `ChildProcessSpawner` instead of importin
 
 Each upcoming milestone adds a new Effect service/layer alongside what exists today:
 
-1. **Step 02 — Durable Thread & Event Store (SQLite):** Add a `ThreadStore` service (`Context.Service`) that assigns `number-ten` thread IDs, persists every `OrchestratorEvent` with a monotonic `seq`, and supports `afterSeq` replay and crash recovery — wrapping `Orchestrator` without changing `HarnessAdapter`.
+1. **Step 02 — Durable Thread & Event Store (SQLite):** Add a `ThreadStore` service (`Context.Service`) that assigns `n-10` thread IDs, persists every `OrchestratorEvent` with a monotonic `seq`, and supports `afterSeq` replay and crash recovery — wrapping `Orchestrator` without changing `HarnessAdapter`.
 2. **Step 03 — Stateful Harness & Interactive Approvals (`codex app-server`):** Add a long-lived `CodexAppServerHarness` adapter (plus an `ApprovalGate` service) implementing the `HarnessAdapter` port for token-level streaming and human-in-the-loop approvals.
 3. **Step 04 — Git Worktree Isolation:** Add a `WorktreeManager` service using `Scope` / `acquireRelease` to provision, diff, and clean up isolated git worktrees per thread.
 4. **Step 05 — Local Daemon (HTTP + WebSocket/SSE) & UI:** Expose `Orchestrator` + `ThreadStore` over `@effect/platform` HTTP/WS with `PubSub` fan-out so a web or desktop UI attaches as just another subscriber.

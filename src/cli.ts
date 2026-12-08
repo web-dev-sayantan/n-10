@@ -37,7 +37,7 @@ const VALID_APPROVALS = new Set<ApprovalPolicy>([
 
 function printHelp(): string {
   return [
-    "number-ten — Effect-first coding agent orchestrator (Step 01: Codex)",
+    "n-10 — Effect-first coding agent orchestrator (Step 01: Codex)",
     "",
     "Usage:",
     "  pnpm start -- [options] [prompt]",
@@ -58,7 +58,7 @@ function printHelp(): string {
     "Interactive REPL commands:",
     "  /new                       Reset thread id and start a fresh conversation",
     "  /thread                    Show the current harness thread id",
-    "  /exit                      Quit number-ten"
+    "  /exit                      Quit n-10"
   ].join("\n")
 }
 
@@ -284,7 +284,7 @@ const runInteractive = (options: CliOptions) =>
       let activeThreadId = options.harnessThreadId
 
       yield* Console.log(
-        `number-ten ready | harnesses: ${harnesses.join(", ")} | cwd: ${options.cwd}`
+        `n-10 ready | harnesses: ${harnesses.join(", ")} | cwd: ${options.cwd}`
       )
       yield* Console.log(
         "Type a prompt to run a turn (/new to reset thread, /thread to inspect, /exit to quit)."

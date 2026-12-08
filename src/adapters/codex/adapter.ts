@@ -42,7 +42,7 @@ export interface CodexConfigValue {
  * overriding defaults (e.g. pointing at a custom `codex` binary).
  */
 export const CodexConfig = Context.Reference<CodexConfigValue>(
-  "number-ten/adapters/codex/CodexConfig",
+  "n-10/adapters/codex/CodexConfig",
   {
     defaultValue: () => ({
       binary: "codex",
@@ -61,7 +61,7 @@ export const CodexConfig = Context.Reference<CodexConfigValue>(
 export class CodexHarness extends Context.Service<
   CodexHarness,
   HarnessAdapter
->()("number-ten/adapters/codex/CodexHarness") {
+>()("n-10/adapters/codex/CodexHarness") {
   static readonly layer: Layer.Layer<
     CodexHarness,
     never,

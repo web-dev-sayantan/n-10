@@ -1,6 +1,6 @@
-# Agent Engineering Guidelines (`number-ten`)
+# Agent Engineering Guidelines (`n-10`)
 
-`number-ten` is an Effect-first coding agent orchestrator built from first principles. Before starting any new implementation step, read the architecture docs in `docs/`.
+`n-10` is an Effect-first coding agent orchestrator built from first principles. Before starting any new implementation step, read the architecture docs in `docs/`.
 
 ## Mandatory Verification Gate
 

@@ -575,7 +575,7 @@ const testMultiHarnessComposability = Effect.gen(function*() {
 // ---------------------------------------------------------------------------
 
 async function main(): Promise<void> {
-  console.log("Running number-ten Step 01 verification suite...\n")
+  console.log("Running n-10 Step 01 verification suite...\n")
   await runCase("buildCodexExecArgs (initial + resume)", testBuildCodexExecArgs)
   await runCase("parseCodexJsonlLine (known, raw fallback, malformed)", testParseCodexJsonlLine)
   await runCase("CodexHarness streaming + multi-turn resume", testCodexStreamingAndResume)

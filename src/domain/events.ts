@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 
 /**
- * Canonical, harness-agnostic events emitted by `number-ten`.
+ * Canonical, harness-agnostic events emitted by `n-10`.
  *
  * Adapters (Codex today; Claude Code, ACP, etc. later) translate their wire
  * protocol into this single normalized union. Everything above the adapter
@@ -79,7 +79,7 @@ export const TurnFailedEvent = Schema.TaggedStruct("TurnFailed", {
 
 /**
  * Forward-compatibility escape hatch: if an upstream harness adds a new event
- * or item type before `number-ten` models it explicitly, we preserve it as a
+ * or item type before `n-10` models it explicitly, we preserve it as a
  * `RawEvent` instead of crashing the stream.
  */
 export const RawEvent = Schema.TaggedStruct("RawEvent", {

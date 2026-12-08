@@ -4,7 +4,7 @@ import type { OrchestratorEvent } from "../domain/events.js"
 import type { TurnRequest } from "../domain/turn.js"
 
 /**
- * The pluggable boundary between `number-ten` and any underlying coding harness.
+ * The pluggable boundary between `n-10` and any underlying coding harness.
  *
  * Notice what this interface deliberately hides:
  *   - Whether the harness runs as a one-shot CLI (`codex exec --json`) or a
@@ -37,7 +37,7 @@ export class HarnessRegistry extends Context.Service<
       harnessId?: string
     ) => Effect.Effect<HarnessAdapter, HarnessNotFoundError>
   }
->()("number-ten/ports/HarnessRegistry") {
+>()("n-10/ports/HarnessRegistry") {
   static make(
     adapters: ReadonlyArray<HarnessAdapter>,
     defaultHarnessId?: string
