@@ -5,7 +5,7 @@ import type { TurnRequest, TurnResult } from "../domain/turn.js"
 import { HarnessRegistry } from "../ports/harness.js"
 
 /**
- * Headless orchestration service — the "number ten" playmaker.
+ * Headless orchestration service — the "number 10" playmaker.
  *
  * Notice what this file does NOT know:
  *   - Nothing about Codex CLI flags or JSONL wire formats
@@ -28,7 +28,7 @@ export class Orchestrator extends Context.Service<
       onEvent?: (event: OrchestratorEvent) => Effect.Effect<void>
     ) => Effect.Effect<TurnResult, OrchestratorError>
   }
->()("number-ten/core/Orchestrator") {
+>()("n-10/core/Orchestrator") {
   static readonly layer: Layer.Layer<Orchestrator, never, HarnessRegistry> =
     Layer.effect(
       Orchestrator,

@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 
 /**
- * Typed domain errors for `number-ten`.
+ * Typed domain errors for `n-10`.
  *
  * Every expected failure is modeled as a `Schema.TaggedError` so callers
  * (CLI today, HTTP/WS daemon later) can match exhaustively with

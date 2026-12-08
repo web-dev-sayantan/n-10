@@ -1,8 +1,8 @@
-# number-ten
+# n-10
 
 An **Effect-first** coding agent orchestrator built from first principles — named after football's #10 playmaker who controls the tempo and distributes the ball to specialist players.
 
-Instead of rebuilding a coding harness from scratch, `number-ten` sits **one layer above** official harnesses (starting with **Codex CLI** in Step 01) behind a clean, composable Effect service boundary.
+Instead of rebuilding a coding harness from scratch, `n-10` sits **one layer above** official harnesses (starting with **Codex CLI** in Step 01) behind a clean, composable Effect service boundary.
 
 ## Quickstart
 
